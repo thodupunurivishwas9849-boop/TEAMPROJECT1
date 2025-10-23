@@ -1,0 +1,295 @@
+extends layout
+
+block content
+  .container-fluid
+    .row
+      // Sidebar
+      .col-md-3.col-lg-2.sidebar.bg-dark.text-white.min-vh-100
+        .sidebar-sticky
+          .p-3
+            h4.text-center.mb-4 FitLife
+            nav.nav.flex-column
+              a.nav-link(href="/dashboard") Dashboard
+              a.nav-link(href="/yoga") Yoga
+              a.nav-link.active(href="/workout") Workouts
+              a.nav-link(href="/diet") Diet Plans
+              a.nav-link(href="/recipes") Recipes
+              a.nav-link(href="/suggestions") Suggestions
+              a.nav-link(href="/users/profile") Profile
+              a.nav-link(href="/auth/logout") Logout
+
+      // Main content
+      .col-md-9.col-lg-10.main-content
+        .p-4
+          .d-flex.justify-content-between.align-items-center.mb-4
+            h1 Fitness Workouts
+            a.btn.btn-primary(href="/dashboard") ← Back to Home
+
+          .mb-4
+            p.lead Personalized exercise routines for all fitness levels
+
+          // Workout phases
+          .row.g-4
+            // Phase 2: Cardiovascular Exercise
+            .col-12
+              .card.border-0.shadow-sm.mb-4
+                .card-header.bg-primary.bg-opacity-10.border-0
+                  .d-flex.align-items-center
+                    img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiNGRjYzNDciLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Heart", style="width: 30px; height: 30px;")
+                    div
+                      h4.mb-1 Phase 2: Cardiovascular Exercise
+                      p.text-muted.mb-0 Improve heart health and endurance
+                
+                .card-body.p-4
+                  .row.g-4
+                    .col-md-4
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Walking", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Brisk Walking
+                              p.small.text-muted.mb-0 Low-impact cardiovascular training
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-primary.bg-opacity-10.text-primary 25-30 min
+                              span.badge.bg-success.bg-opacity-10.text-success Moderate
+                          
+                          .mb-3
+                            h6.mb-2 Tips:
+                            ol.small
+                              li.mb-1 Maintain an upright posture
+                              li.mb-1 Swing arms naturally
+                              li.mb-1 Land on heel, roll to toe
+                              li.mb-1 Breathe rhythmically
+                          
+                          a.btn.btn-outline-primary.btn-sm(href="/workout/exercise-details/brisk-walking") Start Exercise →
+
+                    .col-md-4
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Swimming", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Swimming
+                              p.small.text-muted.mb-0 Joint-friendly full body exercise
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-primary.bg-opacity-10.text-primary 15-20 min
+                              span.badge.bg-success.bg-opacity-10.text-success Moderate-High
+                          
+                          .mb-3
+                            h6.mb-2 Tips:
+                            ol.small
+                              li.mb-1 Use proper breathing technique
+                              li.mb-1 Maintain steady rhythm
+                              li.mb-1 Focus on form over speed
+                              li.mb-1 Warm up before swimming
+                          
+                          a.btn.btn-outline-primary.btn-sm(href="/workout/exercise-details/swimming") Start Exercise →
+
+                    .col-md-4
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Cycling", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Stationary Cycling
+                              p.small.text-muted.mb-0 Controlled cycling at moderate intensity
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-primary.bg-opacity-10.text-primary 20 min
+                              span.badge.bg-success.bg-opacity-10.text-success Moderate
+                          
+                          .mb-3
+                            h6.mb-2 Tips:
+                            ol.small
+                              li.mb-1 Adjust seat height properly
+                              li.mb-1 Maintain steady cadence
+                              li.mb-1 Keep core engaged
+                              li.mb-1 Monitor heart rate
+                          
+                          a.btn.btn-outline-primary.btn-sm(href="/workout/exercise-details/stationary-cycling") Start Exercise →
+
+            // Phase 3: Strength Training
+            .col-12
+              .card.border-0.shadow-sm.mb-4
+                .card-header.bg-success.bg-opacity-10.border-0
+                  .d-flex.align-items-center
+                    img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Strength", style="width: 30px; height: 30px;")
+                    div
+                      h4.mb-1 Phase 3: Strength Training
+                      p.text-muted.mb-0 Build muscle strength and bone density
+                
+                .card-body.p-4
+                  .row.g-4
+                    .col-md-3
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Push-ups", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Modified Push-ups
+                              p.small.text-muted.mb-0 On knees or wall - focus on form
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-success.bg-opacity-10.text-success 3 sets
+                              span.badge.bg-warning.bg-opacity-10.text-warning 10-12
+                          
+                          .mb-3
+                            h6.mb-2 Target Muscles:
+                            p.small.text-muted Chest, shoulders (modified for joint health)
+                          
+                          a.btn.btn-outline-success.btn-sm(href="/workout/exercise-details/push-ups") Start Exercise →
+
+                    .col-md-3
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Squats", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Bodyweight Squats
+                              p.small.text-muted.mb-0 Controlled movement for strength
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-success.bg-opacity-10.text-success 3 sets
+                              span.badge.bg-warning.bg-opacity-10.text-warning 12-15
+                          
+                          .mb-3
+                            h6.mb-2 Target Muscles:
+                            p.small.text-muted Legs, glutes, maintaining mobility
+                          
+                          a.btn.btn-outline-success.btn-sm(href="/workout/exercise-details/squats") Start Exercise →
+
+                    .col-md-3
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Resistance", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Resistance Band Pulls
+                              p.small.text-muted.mb-0 Low-resistance strength training
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-success.bg-opacity-10.text-success 3 sets
+                              span.badge.bg-warning.bg-opacity-10.text-warning 12-15
+                          
+                          .mb-3
+                            h6.mb-2 Target Muscles:
+                            p.small.text-muted Back, biceps (gentle resistance)
+                          
+                          a.btn.btn-outline-success.btn-sm(href="/workout/resistance-bands") Start Exercise →
+
+                    .col-md-3
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Wall Angels", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Wall Angel Exercises
+                              p.small.text-muted.mb-0 Supported shoulder mobility
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-success.bg-opacity-10.text-success 3 sets
+                              span.badge.bg-warning.bg-opacity-10.text-warning 10
+                          
+                          .mb-3
+                            h6.mb-2 Target Muscles:
+                            p.small.text-muted Shoulder joint health
+                          
+                          a.btn.btn-outline-success.btn-sm(href="/workout/wall-angels") Start Exercise →
+
+            // Phase 4: Cool Down & Flexibility
+            .col-12
+              .card.border-0.shadow-sm
+                .card-header.bg-warning.bg-opacity-10.border-0
+                  .d-flex.align-items-center
+                    img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Flexibility", style="width: 30px; height: 30px;")
+                    div
+                      h4.mb-1 Phase 4: Cool Down & Flexibility
+                      p.text-muted.mb-0 Restore your body and promote recovery
+                
+                .card-body.p-4
+                  .row.g-4
+                    .col-md-4
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Stretching", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Comprehensive Stretching
+                              p.small.text-muted.mb-0 Full body static stretching with longer holds
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-primary.bg-opacity-10.text-primary 10 min
+                          
+                          a.btn.btn-outline-warning.btn-sm(href="/workout/exercise-details/stretching") Start Exercise →
+
+                    .col-md-4
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Foam Rolling", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Foam Rolling
+                              p.small.text-muted.mb-0 Self myofascial release technique
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-primary.bg-opacity-10.text-primary 3-5 min
+                          
+                          .mb-3
+                            h6.mb-2 Benefits:
+                            p.small.text-muted Relieves muscle tension and improves circulation
+                          
+                          a.btn.btn-outline-warning.btn-sm(href="/workout/foam-rolling") Start Exercise →
+
+                    .col-md-4
+                      .card.border-0.shadow-sm
+                        .card-body.p-4
+                          .d-flex.align-items-center.mb-3
+                            img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Gentle Walking", style="width: 40px; height: 40px;")
+                            div
+                              h5.mb-1 Gentle Walking
+                              p.small.text-muted.mb-0 Low intensity movement to cool circulatory system
+                          
+                          .mb-3
+                            .d-flex.gap-2.flex-wrap
+                              span.badge.bg-primary.bg-opacity-10.text-primary 2-3 min
+                          
+                          a.btn.btn-outline-warning.btn-sm(href="/workout/gentle-walking") Start Exercise →
+
+block head
+  style.
+    .sidebar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      margin: 2px 0;
+      transition: all 0.3s ease;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .hover-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .main-content {
+      background-color: #f8f9fa;
+    }

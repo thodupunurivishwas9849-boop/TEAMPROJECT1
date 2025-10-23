@@ -1,0 +1,144 @@
+extends layout
+
+block content
+  .container-fluid
+    .row
+      // Sidebar
+      .col-md-3.col-lg-2.sidebar.bg-dark.text-white.min-vh-100
+        .sidebar-sticky
+          .p-3
+            h4.text-center.mb-4 FitLife
+            nav.nav.flex-column
+              a.nav-link.active(href="/dashboard") Dashboard
+              a.nav-link(href="/yoga") Yoga
+              a.nav-link(href="/workout") Workouts
+              a.nav-link(href="/diet") Diet Plans
+              a.nav-link(href="/recipes") Recipes
+              a.nav-link(href="/suggestions") Suggestions
+              a.nav-link(href="/users/profile") Profile
+              a.nav-link(href="/auth/logout") Logout
+
+      // Main content
+      .col-md-9.col-lg-10.main-content
+        .p-4
+          .d-flex.justify-content-between.align-items-center.mb-4
+            h1 Welcome back, #{user.firstName}!
+            .btn-group
+              a.btn.btn-primary(href="/users/profile") Edit Profile
+              a.btn.btn-outline-secondary(href="/auth/logout") Logout
+
+          // Quick stats
+          .row.mb-4
+            .col-md-3
+              .card.bg-primary.text-white
+                .card-body
+                  h5.card-title Yoga Sessions
+                  h3.card-text 12
+            .col-md-3
+              .card.bg-success.text-white
+                .card-body
+                  h5.card-title Workouts
+                  h3.card-text 8
+            .col-md-3
+              .card.bg-info.text-white
+                .card-body
+                  h5.card-title Diet Plans
+                  h3.card-text 5
+            .col-md-3
+              .card.bg-warning.text-white
+                .card-body
+                  h5.card-title Recipes
+                  h3.card-text 15
+
+          // Main dashboard content with image-like interfaces
+          .row.mb-4
+            .col-12
+              .card.bg-light.border-0.shadow-sm
+                .card-body.p-4
+                  .d-flex.align-items-center.mb-3
+                    .me-3
+                      img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMzAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Profile", style="width: 60px; height: 60px; border-radius: 50%;")
+                    div
+                      h4.mb-1 Your Wellness Profile
+                      p.text-muted.mb-0 Personalized health insights and recommendations
+                  
+                  .row.g-3
+                    .col-md-3
+                      .card.bg-primary.bg-opacity-10.border-0
+                        .card-body.text-center.p-3
+                          .mb-2
+                            img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="User", style="width: 30px; height: 30px;")
+                          h6.mb-1 Full Name
+                          p.small.mb-0 #{user.firstName} #{user.lastName}
+                    .col-md-3
+                      .card.bg-success.bg-opacity-10.border-0
+                        .card-body.text-center.p-3
+                          .mb-2
+                            img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Email", style="width: 30px; height: 30px;")
+                          h6.mb-1 Email
+                          p.small.mb-0 #{user.email}
+                    .col-md-3
+                      .card.bg-warning.bg-opacity-10.border-0
+                        .card-body.text-center.p-3
+                          .mb-2
+                            img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Age", style="width: 30px; height: 30px;")
+                          h6.mb-1 Age & Gender
+                          p.small.mb-0 #{user.age} years old, #{user.gender}
+                    .col-md-3
+                      .card.bg-info.bg-opacity-10.border-0
+                        .card-body.text-center.p-3
+                          .mb-2
+                            img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiNGRjYzNDciLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Goals", style="width: 30px; height: 30px;")
+                          h6.mb-1 Health Goals
+                          p.small.mb-0 #{user.goals ? user.goals.join(', ') : 'General wellness'}
+
+          // Action cards with navigation buttons
+          .row.g-4
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.text-center.p-4
+                  img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Healthy Foods", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+                  h5.card-title Healthy Foods
+                  p.card-text.text-muted Explore nutritious food options backed by health experts
+                  a.btn.btn-success(href="/recipes") Browse Recipes →
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.text-center.p-4
+                  img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Fitness Workouts", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+                  h5.card-title Fitness Workouts
+                  p.card-text.text-muted Personalized exercise routines for all fitness levels
+                  a.btn.btn-primary(href="/workout") Start Training →
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.text-center.p-4
+                  img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Yoga & Meditation", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+                  h5.card-title Yoga & Meditation
+                  p.card-text.text-muted Mindful yoga poses and meditation practices
+                  a.btn.btn-warning(href="/yoga") Begin Practice →
+
+block head
+  style.
+    .sidebar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      margin: 2px 0;
+      transition: all 0.3s ease;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .hover-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .main-content {
+      background-color: #f8f9fa;
+    }

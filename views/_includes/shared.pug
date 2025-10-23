@@ -1,0 +1,84 @@
+// Shared components and mixins for Pug templates
+
+mixin rating(stars, count)
+  .rating
+    - for (let i = 1; i <= 5; i++)
+      if i <= Math.floor(stars)
+        i.fas.fa-star.text-warning
+      else
+        i.far.fa-star.text-warning
+    small.ms-1.text-muted= '(' + count + ')'
+
+mixin badge(text, type='primary')
+  span.badge(class='bg-' + type)= text
+
+mixin progressBar(current, total, label)
+  .mb-2
+    .d-flex.justify-content-between.mb-1
+      span= label
+      span= current + ' / ' + total
+    .progress
+      .progress-bar(role="progressbar", style="width: " + Math.round((current/total)*100) + "%")
+
+mixin pagination(pagination, baseUrl)
+  if pagination.pages > 1
+    nav(aria-label="Pagination")
+      ul.pagination.justify-content-center
+        if pagination.hasPrev
+          li.page-item
+            a.page-link(href=baseUrl + "?page=" + (pagination.page - 1)) Previous
+        - for (let i = 1; i <= pagination.pages; i++)
+          li.page-item(class=i === pagination.page ? 'active' : '')
+            a.page-link(href=baseUrl + "?page=" + i)= i
+        if pagination.hasNext
+          li.page-item
+            a.page-link(href=baseUrl + "?page=" + (pagination.page + 1)) Next
+
+mixin filterForm(filters, action)
+  form(action=action, method="GET")
+    .row.g-3
+      .col-md-3
+        select.form-control(name="category")
+          option(value="") All Categories
+          // Categories will be populated by individual templates
+      .col-md-3
+        select.form-control(name="difficulty")
+          option(value="") All Levels
+          option(value="beginner", selected=filters.difficulty === 'beginner') Beginner
+          option(value="intermediate", selected=filters.difficulty === 'intermediate') Intermediate
+          option(value="advanced", selected=filters.difficulty === 'advanced') Advanced
+      .col-md-4
+        input.form-control(type="text", name="search", placeholder="Search...", value=filters.search)
+      .col-md-2
+        button.btn.btn-primary.w-100(type="submit") Filter
+
+mixin card(title, description, image, badges, actions)
+  .card.h-100.shadow-sm.hover-card
+    if image
+      img.card-img-top(src=image, alt=title, style="height: 200px; object-fit: cover;")
+    .card-body
+      if badges
+        .d-flex.justify-content-between.align-items-start.mb-2
+          each badge in badges
+            +badge(badge.text, badge.type)
+      h5.card-title= title
+      p.card-text.text-muted= description
+      if actions
+        .d-flex.gap-2
+          each action in actions
+            a.btn(class='btn-' + action.type + ' btn-sm', href=action.url)= action.text
+
+mixin alert(type, message)
+  .alert(class='alert-' + type + ' alert-dismissible fade show')
+    = message
+    button.btn-close(type="button", data-bs-dismiss="alert")
+
+mixin breadcrumb(items)
+  nav(aria-label="breadcrumb")
+    ol.breadcrumb
+      each item, index in items
+        if index === items.length - 1
+          li.breadcrumb-item.active(aria-current="page")= item.text
+        else
+          li.breadcrumb-item
+            a(href=item.url)= item.text

@@ -1,0 +1,129 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.text-center.py-5
+            h1.display-4.mb-3 Yoga Benefits
+            p.lead Discover the comprehensive benefits of regular yoga practice for your body, mind, and spirit
+
+    // Physical Benefits
+    .row.mb-5
+      .col-12
+        h2.text-center.mb-4
+          i.fas.fa-heartbeat.text-danger.me-2
+          | Physical Benefits
+        .row.g-4
+          each benefit in benefits.physical
+            .col-md-6.col-lg-3
+              .card.h-100.shadow-sm.hover-card.text-center.p-4
+                .card-body
+                  i.fas.fa-dumbbell.fa-3x.text-primary.mb-3
+                  h5.card-title= benefit.title
+                  p.card-text= benefit.description
+                  h6.mt-3 Benefits:
+                  ul.list-unstyled.small.text-start
+                    each item in benefit.benefits
+                      li
+                        i.fas.fa-check.text-success.me-2
+                        | #{item}
+
+    // Mental Benefits
+    .row.mb-5
+      .col-12
+        h2.text-center.mb-4
+          i.fas.fa-brain.text-info.me-2
+          | Mental Benefits
+        .row.g-4
+          each benefit in benefits.mental
+            .col-md-6.col-lg-3
+              .card.h-100.shadow-sm.hover-card.text-center.p-4
+                .card-body
+                  i.fas.fa-mind.text-info.fa-3x.mb-3
+                  h5.card-title= benefit.title
+                  p.card-text= benefit.description
+                  h6.mt-3 Benefits:
+                  ul.list-unstyled.small.text-start
+                    each item in benefit.benefits
+                      li
+                        i.fas.fa-check.text-success.me-2
+                        | #{item}
+
+    // Spiritual Benefits
+    .row.mb-5
+      .col-12
+        h2.text-center.mb-4
+          i.fas.fa-lotus.text-success.me-2
+          | Spiritual Benefits
+        .row.g-4
+          each benefit in benefits.spiritual
+            .col-md-6.col-lg-3
+              .card.h-100.shadow-sm.hover-card.text-center.p-4
+                .card-body
+                  i.fas.fa-leaf.text-success.fa-3x.mb-3
+                  h5.card-title= benefit.title
+                  p.card-text= benefit.description
+                  h6.mt-3 Benefits:
+                  ul.list-unstyled.small.text-start
+                    each item in benefit.benefits
+                      li
+                        i.fas.fa-check.text-success.me-2
+                        | #{item}
+
+    // Call to Action
+    .row
+      .col-12
+        .card.bg-light.text-center.p-5
+          .card-body
+            h3.mb-3 Ready to Experience These Benefits?
+            p.lead.mb-4 Start your yoga journey today and discover the transformative power of regular practice.
+            .d-flex.justify-content-center.gap-3
+              a.btn.btn-primary.btn-lg(href="/yoga") Explore Yoga Sessions
+              a.btn.btn-outline-primary.btn-lg(href="/yoga/poses") Learn Yoga Poses
+              a.btn.btn-outline-info.btn-lg(href="/yoga/meditation") Try Meditation
+
+    .text-center.mt-4
+      a.btn.btn-outline-secondary(href="/yoga") Back to Yoga
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+    .btn-outline-primary {
+      border-color: #667eea;
+      color: #667eea;
+    }
+    .btn-outline-primary:hover {
+      background-color: #667eea;
+      border-color: #667eea;
+    }
+    .btn-outline-info {
+      border-color: #17a2b8;
+      color: #17a2b8;
+    }
+    .btn-outline-info:hover {
+      background-color: #17a2b8;
+      border-color: #17a2b8;
+    }
+    .fa-mind:before {
+      content: "\f5fc";
+    }

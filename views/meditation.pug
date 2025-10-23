@@ -1,0 +1,98 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.text-center.py-5
+            h1.display-4.mb-3 Meditation Techniques
+            p.lead Discover mindfulness and inner peace through guided meditation practices
+
+    // Techniques Grid
+    .row.g-4
+      each technique in techniques
+        .col-md-6.col-lg-4
+          .card.h-100.shadow-sm.hover-card
+            img.card-img-top(src=technique.image, alt=technique.name, style="height: 200px; object-fit: cover;")
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0= technique.name
+                span.badge.bg-info= technique.difficulty
+              p.card-text.text-muted= technique.description
+              .mb-3
+                small.text-muted
+                  i.fas.fa-clock.me-1
+                  | Duration: #{technique.duration}
+              .mb-3
+                h6 Benefits:
+                ul.list-unstyled.small
+                  each benefit in technique.benefits
+                    li
+                      i.fas.fa-check.text-success.me-2
+                      | #{benefit}
+              .d-grid
+                button.btn.btn-outline-primary(type="button", data-bs-toggle="modal", data-bs-target="#meditationModal" + technique._id) Learn Steps
+
+    // Modals for each technique
+    each technique in techniques
+      .modal.fade(id="meditationModal" + technique._id, tabindex="-1", aria-labelledby="meditationModalLabel" + technique._id, aria-hidden="true")
+        .modal-dialog.modal-lg
+          .modal-content
+            .modal-header
+              h5.modal-title(id="meditationModalLabel" + technique._id)= technique.name
+              button.btn-close(type="button", data-bs-dismiss="modal", aria-label="Close")
+            .modal-body
+              .row
+                .col-md-6
+                  img.img-fluid(src=technique.image, alt=technique.name, style="border-radius: 10px;")
+                .col-md-6
+                  h6 Description:
+                  p= technique.description
+                  h6.mt-3 Duration:
+                  p= technique.duration
+                  h6.mt-3 Benefits:
+                  ul
+                    each benefit in technique.benefits
+                      li= benefit
+              .row.mt-4
+                .col-12
+                  h6 Step-by-Step Instructions:
+                  ol
+                    each step in technique.steps
+                      li.mb-2= step
+            .modal-footer
+              button.btn.btn-secondary(type="button", data-bs-dismiss="modal") Close
+
+    .text-center.mt-4
+      a.btn.btn-outline-secondary(href="/yoga") Back to Yoga
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+    .btn-outline-primary {
+      border-color: #667eea;
+      color: #667eea;
+    }
+    .btn-outline-primary:hover {
+      background-color: #667eea;
+      border-color: #667eea;
+    }

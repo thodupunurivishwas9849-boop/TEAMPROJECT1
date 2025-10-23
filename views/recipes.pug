@@ -1,0 +1,134 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.text-center.py-5
+            h1.display-4.mb-3 Healthy Recipes
+            p.lead Discover delicious and nutritious recipes to fuel your fitness journey
+
+    // Filters Section
+    .row.mb-4
+      .col-12
+        .card
+          .card-body
+            form(action="/recipes", method="GET")
+              .row.g-3
+                .col-md-2
+                  select.form-control(name="category")
+                    option(value="") All Categories
+                    option(value="breakfast", selected=filters.category === 'breakfast') Breakfast
+                    option(value="lunch", selected=filters.category === 'lunch') Lunch
+                    option(value="dinner", selected=filters.category === 'dinner') Dinner
+                    option(value="snack", selected=filters.category === 'snack') Snack
+                    option(value="dessert", selected=filters.category === 'dessert') Dessert
+                    option(value="smoothie", selected=filters.category === 'smoothie') Smoothie
+                    option(value="salad", selected=filters.category === 'salad') Salad
+                    option(value="soup", selected=filters.category === 'soup') Soup
+                    option(value="appetizer", selected=filters.category === 'appetizer') Appetizer
+                    option(value="side_dish", selected=filters.category === 'side_dish') Side Dish
+                .col-md-2
+                  select.form-control(name="difficulty")
+                    option(value="") All Levels
+                    option(value="easy", selected=filters.difficulty === 'easy') Easy
+                    option(value="moderate", selected=filters.difficulty === 'moderate') Moderate
+                    option(value="hard", selected=filters.difficulty === 'hard') Hard
+                .col-md-2
+                  select.form-control(name="cuisine")
+                    option(value="") All Cuisines
+                    option(value="italian", selected=filters.cuisine === 'italian') Italian
+                    option(value="mexican", selected=filters.cuisine === 'mexican') Mexican
+                    option(value="asian", selected=filters.cuisine === 'asian') Asian
+                    option(value="mediterranean", selected=filters.cuisine === 'mediterranean') Mediterranean
+                    option(value="indian", selected=filters.cuisine === 'indian') Indian
+                    option(value="american", selected=filters.cuisine === 'american') American
+                    option(value="french", selected=filters.cuisine === 'french') French
+                    option(value="thai", selected=filters.cuisine === 'thai') Thai
+                    option(value="chinese", selected=filters.cuisine === 'chinese') Chinese
+                    option(value="japanese", selected=filters.cuisine === 'japanese') Japanese
+                .col-md-2
+                  select.form-control(name="dietaryTag")
+                    option(value="") All Dietary
+                    option(value="gluten_free", selected=filters.dietaryTag === 'gluten_free') Gluten Free
+                    option(value="dairy_free", selected=filters.dietaryTag === 'dairy_free') Dairy Free
+                    option(value="nut_free", selected=filters.dietaryTag === 'nut_free') Nut Free
+                    option(value="vegetarian", selected=filters.dietaryTag === 'vegetarian') Vegetarian
+                    option(value="vegan", selected=filters.dietaryTag === 'vegan') Vegan
+                    option(value="keto", selected=filters.dietaryTag === 'keto') Keto
+                    option(value="paleo", selected=filters.dietaryTag === 'paleo') Paleo
+                    option(value="low_carb", selected=filters.dietaryTag === 'low_carb') Low Carb
+                    option(value="high_protein", selected=filters.dietaryTag === 'high_protein') High Protein
+                .col-md-2
+                  input.form-control(type="number", name="maxCalories", placeholder="Max Calories", value=filters.maxCalories)
+                .col-md-2
+                  .d-flex.gap-2
+                    input.form-control(type="text", name="search", placeholder="Search recipes...", value=filters.search)
+                    button.btn.btn-primary(type="submit") Filter
+
+    // Recipes Grid
+    .row.g-4
+      each recipe in recipes
+        .col-md-4
+          .card.h-100.shadow-sm.hover-card
+            img.card-img-top(src=recipe.image, alt=recipe.title, style="height: 200px; object-fit: cover;")
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                span.badge.bg-primary= recipe.category
+                span.badge.bg-secondary= recipe.difficulty
+              h5.card-title= recipe.title
+              p.card-text.text-muted= recipe.description.substring(0, 100) + '...'
+              .d-flex.justify-content-between.align-items-center.mb-3
+                small.text-muted
+                  i.fas.fa-clock.me-1
+                  = recipe.prepTime + recipe.cookTime + ' min'
+                small.text-muted
+                  i.fas.fa-users.me-1
+                  = recipe.servings + ' servings'
+                if recipe.nutrition.calories
+                  small.text-muted
+                    i.fas.fa-fire.me-1
+                    = recipe.nutrition.calories + ' cal'
+              .d-flex.flex-wrap.gap-1.mb-3
+                each tag in recipe.dietaryTags.slice(0, 3)
+                  span.badge.bg-success= tag.replace('_', ' ')
+                if recipe.dietaryTags.length > 3
+                  span.badge.bg-light.text-dark +#{recipe.dietaryTags.length - 3} more
+              .d-flex.gap-2
+                a.btn.btn-primary.btn-sm(href="/recipes/" + recipe._id) View Recipe
+                if user
+                  a.btn.btn-outline-primary.btn-sm(href="/recipes/" + recipe._id + "/save") Save Recipe
+
+    // Pagination
+    if pagination.pages > 1
+      .row.mt-5
+        .col-12
+          nav(aria-label="Recipes pagination")
+            ul.pagination.justify-content-center
+              if pagination.hasPrev
+                li.page-item
+                  a.page-link(href="?page=" + (pagination.page - 1)) Previous
+              - for (let i = 1; i <= pagination.pages; i++)
+                li.page-item(class=i === pagination.page ? 'active' : '')
+                  a.page-link(href="?page=" + i)= i
+              if pagination.hasNext
+                li.page-item
+                  a.page-link(href="?page=" + (pagination.page + 1)) Next
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .hover-card {
+      transition: transform 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }

@@ -1,0 +1,263 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.py-4
+            .d-flex.justify-content-between.align-items-center
+              div
+                h1.display-5.mb-2= exercise.title
+                p.lead.mb-0= exercise.description
+              a.btn.btn-light.btn-lg(href="/workout")
+                i.fas.fa-arrow-left.me-2
+                | Back to Workouts
+
+    // Exercise Details
+    .row.g-4
+      // Exercise Info Card
+      .col-lg-4
+        .card.h-100.shadow-sm
+          .card-body
+            .text-center.mb-4
+              .exercise-icon.mb-3
+                i.fas(class=exercise.icon).fa-4x.text-primary
+              h4.card-title= exercise.title
+              p.text-muted= exercise.description
+            
+            .exercise-meta.mb-4
+              .row.text-center
+                .col-6
+                  .meta-item
+                    i.fas.fa-clock.text-primary.me-2
+                    strong Duration
+                    br
+                    span.text-muted= exercise.duration
+                .col-6
+                  .meta-item
+                    i.fas.fa-fire.text-warning.me-2
+                    strong Intensity
+                    br
+                    span.badge.bg-success= exercise.intensity
+            
+            .exercise-benefits.mb-4
+              h6.fw-bold.mb-3
+                i.fas.fa-heart.text-danger.me-2
+                | Benefits
+              ul.list-unstyled
+                each benefit in exercise.benefits
+                  li.mb-2
+                    i.fas.fa-check-circle.text-success.me-2
+                    = benefit
+            
+            .exercise-equipment.mb-4
+              h6.fw-bold.mb-3
+                i.fas.fa-dumbbell.text-primary.me-2
+                | Equipment Needed
+              p.text-muted= exercise.equipment || 'No equipment needed'
+            
+            .exercise-calories.mb-4
+              h6.fw-bold.mb-3
+                i.fas.fa-bolt.text-warning.me-2
+                | Calories Burned
+              p.text-muted= exercise.calories || 'Varies based on intensity and duration'
+
+      // Exercise Instructions
+      .col-lg-8
+        .card.shadow-sm
+          .card-header.bg-light
+            h5.mb-0
+              i.fas.fa-list-ol.text-primary.me-2
+              | Step-by-Step Instructions
+          .card-body
+            .instructions-list
+              each step, index in exercise.instructions
+                .instruction-step.mb-4
+                  .d-flex
+                    .step-number.me-3
+                      .rounded-circle.bg-primary.text-white.d-flex.align-items-center.justify-content-center(style="width: 40px; height: 40px;")
+                        strong= index + 1
+                    .step-content
+                      h6.fw-bold.mb-2= step.title
+                      p.mb-2= step.description
+                      if step.tips && step.tips.length > 0
+                        .tips-section
+                          small.text-muted
+                            strong Tips: 
+                            = step.tips.join(', ')
+
+        // Safety Tips
+        .card.shadow-sm.mt-4
+          .card-header.bg-warning.text-dark
+            h5.mb-0
+              i.fas.fa-exclamation-triangle.me-2
+              | Safety Tips
+          .card-body
+            ul.list-unstyled
+              each tip in exercise.safetyTips
+                li.mb-2
+                  i.fas.fa-shield-alt.text-warning.me-2
+                  = tip
+
+        // Progress Tracking
+        .card.shadow-sm.mt-4
+          .card-header.bg-info.text-white
+            h5.mb-0
+              i.fas.fa-chart-line.me-2
+              | Progress Tracking
+          .card-body
+            .row
+              .col-md-6
+                h6.fw-bold.mb-3 Beginner Level
+                ul.list-unstyled
+                  li.mb-2
+                    i.fas.fa-circle.text-success.me-2
+                    | Start with 10-15 minutes
+                  li.mb-2
+                    i.fas.fa-circle.text-success.me-2
+                    | Focus on proper form
+                  li.mb-2
+                    i.fas.fa-circle.text-success.me-2
+                    | Listen to your body
+              .col-md-6
+                h6.fw-bold.mb-3 Advanced Level
+                ul.list-unstyled
+                  li.mb-2
+                    i.fas.fa-circle.text-primary.me-2
+                    | Increase duration gradually
+                  li.mb-2
+                    i.fas.fa-circle.text-primary.me-2
+                    | Add intensity variations
+                  li.mb-2
+                    i.fas.fa-circle.text-primary.me-2
+                    | Track heart rate zones
+
+        // Action Buttons
+        .card.shadow-sm.mt-4
+          .card-body.text-center
+            .row
+              .col-md-4.mb-2
+                button.btn.btn-primary.btn-lg.w-100(onclick="startTimer()")
+                  i.fas.fa-play.me-2
+                  | Start Exercise
+              .col-md-4.mb-2
+                button.btn.btn-outline-secondary.btn-lg.w-100(onclick="pauseTimer()")
+                  i.fas.fa-pause.me-2
+                  | Pause
+              .col-md-4.mb-2
+                button.btn.btn-success.btn-lg.w-100(onclick="completeExercise()")
+                  i.fas.fa-check.me-2
+                  | Mark Complete
+
+    // Timer Modal
+    .modal.fade#timerModal(tabindex="-1")
+      .modal-dialog.modal-dialog-centered
+        .modal-content
+          .modal-header
+            h5.modal-title Exercise Timer
+            button.btn-close(type="button", data-bs-dismiss="modal")
+          .modal-body.text-center
+            .timer-display.mb-4
+              h1.display-1#timerDisplay 00:00
+            .timer-controls
+              button.btn.btn-primary.btn-lg.me-2#startBtn(onclick="startTimer()") Start
+              button.btn.btn-warning.btn-lg.me-2#pauseBtn(onclick="pauseTimer()") Pause
+              button.btn.btn-danger.btn-lg#stopBtn(onclick="stopTimer()") Stop
+          .modal-footer
+            button.btn.btn-secondary(type="button", data-bs-dismiss="modal") Close
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .exercise-icon {
+      color: #667eea;
+    }
+    .instruction-step {
+      border-left: 3px solid #667eea;
+      padding-left: 15px;
+    }
+    .step-number {
+      flex-shrink: 0;
+    }
+    .meta-item {
+      padding: 10px;
+      border-radius: 8px;
+      background-color: #f8f9fa;
+    }
+    .timer-display {
+      font-family: 'Courier New', monospace;
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+    .btn {
+      border-radius: 10px;
+    }
+
+block scripts
+  script.
+    let timerInterval;
+    let timeElapsed = 0;
+    let isRunning = false;
+
+    function startTimer() {
+      if (!isRunning) {
+        isRunning = true;
+        timerInterval = setInterval(updateTimer, 1000);
+        document.getElementById('startBtn').disabled = true;
+        document.getElementById('pauseBtn').disabled = false;
+      }
+    }
+
+    function pauseTimer() {
+      if (isRunning) {
+        isRunning = false;
+        clearInterval(timerInterval);
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('pauseBtn').disabled = true;
+      }
+    }
+
+    function stopTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      timeElapsed = 0;
+      updateTimerDisplay();
+      document.getElementById('startBtn').disabled = false;
+      document.getElementById('pauseBtn').disabled = true;
+    }
+
+    function updateTimer() {
+      timeElapsed++;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeElapsed / 60);
+      const seconds = timeElapsed % 60;
+      document.getElementById('timerDisplay').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function completeExercise() {
+      if (confirm('Mark this exercise as complete?')) {
+        alert('Great job! Exercise completed successfully.');
+        // Here you could save progress to database
+      }
+    }
+
+    // Show timer modal when start exercise is clicked
+    document.addEventListener('DOMContentLoaded', function() {
+      const startButtons = document.querySelectorAll('button[onclick="startTimer()"]');
+      startButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const timerModal = new bootstrap.Modal(document.getElementById('timerModal'));
+          timerModal.show();
+        });
+      });
+    });

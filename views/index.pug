@@ -1,0 +1,122 @@
+extends layout
+
+block content
+  // Hero Section
+  section.hero-section.bg-gradient-primary.text-white.py-5
+    .container
+      .row.align-items-center
+        .col-lg-6
+          h1.display-4.fw-bold.mb-4 Transform Your Fitness Journey
+          p.lead.mb-4 Discover personalized yoga sessions, workout plans, diet recommendations, and healthy recipes all in one place.
+          .d-flex.gap-3
+            if user
+              a.btn.btn-light.btn-lg(href="/dashboard") Go to Dashboard
+            else
+              a.btn.btn-light.btn-lg(href="/auth/register") Get Started
+              a.btn.btn-outline-light.btn-lg(href="/auth/login") Login
+        .col-lg-6
+          img.img-fluid(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDUwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjBGOUZGIi8+CjxjaXJjbGUgY3g9IjI1MCIgY3k9IjE1MCIgcj0iODAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIyMDAiIHk9IjEwMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNMTIgMkM2LjQ4IDIgMiA2LjQ4IDIgMTJTNi40OCAyMiAxMiAyMlMyMiAxNy41MiAyMiAxMlMxNy41MiAyIDEyIDJaTTEzIDE3SDExVjE1SDEzVjE3Wk0xMyAxM0gxMVY3SDEzVjEzWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Fitness Hero", style="border-radius: 15px;")
+
+  // Features Section
+  section.features-section.py-5
+    .container
+      h2.text-center.mb-5 Why Choose FitLife?
+      .row.g-4
+        .col-md-4
+          .card.h-100.border-0.shadow-sm
+            .card-body.text-center.p-4
+              i.fas.fa-leaf.text-primary.fa-3x.mb-3
+              h4.card-title Yoga & Mindfulness
+              p.card-text Discover various yoga styles and meditation practices to improve flexibility, strength, and mental well-being.
+        .col-md-4
+          .card.h-100.border-0.shadow-sm
+            .card-body.text-center.p-4
+              i.fas.fa-dumbbell.text-primary.fa-3x.mb-3
+              h4.card-title Workout Plans
+              p.card-text Access personalized workout routines for all fitness levels, from beginner to advanced training programs.
+        .col-md-4
+          .card.h-100.border-0.shadow-sm
+            .card-body.text-center.p-4
+              i.fas.fa-apple-alt.text-primary.fa-3x.mb-3
+              h4.card-title Nutrition & Recipes
+              p.card-text Get expert diet plans and healthy recipes tailored to your fitness goals and dietary preferences.
+
+  // Categories Section
+  section.categories-section.py-5.bg-light
+    .container
+      h2.text-center.mb-5 Explore Our Categories
+      .row.g-4
+        .col-md-3
+          .card.h-100.border-0.shadow-sm.hover-card
+            .card-body.text-center.p-4
+              img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiMzNEEzNTAiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Yoga", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+              h5.card-title Yoga Sessions
+              p.card-text.text-muted Find your inner peace with our guided yoga practices
+              a.btn.btn-outline-primary(href="/yoga") Explore
+        .col-md-3
+          .card.h-100.border-0.shadow-sm.hover-card
+            .card-body.text-center.p-4
+              img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Workouts", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+              h5.card-title Workout Plans
+              p.card-text.text-muted Build strength and endurance with our fitness programs
+              a.btn.btn-outline-primary(href="/workout") Explore
+        .col-md-3
+          .card.h-100.border-0.shadow-sm.hover-card
+            .card-body.text-center.p-4
+              img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Diet", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+              h5.card-title Diet Plans
+              p.card-text.text-muted Achieve your goals with personalized nutrition plans
+              a.btn.btn-outline-primary(href="/diet") Explore
+        .col-md-3
+          .card.h-100.border-0.shadow-sm.hover-card
+            .card-body.text-center.p-4
+              img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Recipes", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+              h5.card-title Healthy Recipes
+              p.card-text.text-muted Cook delicious and nutritious meals at home
+              a.btn.btn-outline-primary(href="/recipes") Explore
+
+  // Stats Section
+  section.stats-section.py-5
+    .container
+      .row.text-center
+        .col-md-3
+          .stat-item
+            h2.display-4.text-primary.fw-bold 1000+
+            p.text-muted Active Users
+        .col-md-3
+          .stat-item
+            h2.display-4.text-primary.fw-bold 500+
+            p.text-muted Yoga Sessions
+        .col-md-3
+          .stat-item
+            h2.display-4.text-primary.fw-bold 300+
+            p.text-muted Workout Plans
+        .col-md-3
+          .stat-item
+            h2.display-4.text-primary.fw-bold 200+
+            p.text-muted Healthy Recipes
+
+  // CTA Section
+  section.cta-section.py-5.bg-primary.text-white
+    .container.text-center
+      h2.mb-4 Ready to Start Your Fitness Journey?
+      p.lead.mb-4 Join thousands of users who have transformed their lives with FitLife
+      if !user
+        a.btn.btn-light.btn-lg(href="/auth/register") Sign Up Now
+      else
+        a.btn.btn-light.btn-lg(href="/dashboard") Go to Dashboard
+
+block head
+  style.
+    .hero-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .hover-card {
+      transition: transform 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+    }
+    .stat-item {
+      padding: 2rem 0;
+    }

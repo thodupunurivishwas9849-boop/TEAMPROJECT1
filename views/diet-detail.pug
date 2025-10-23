@@ -1,0 +1,387 @@
+extends layout
+
+block content
+  .container.py-4
+    // Back Button
+    .row.mb-3
+      .col-12
+        a.btn.btn-outline-secondary(href="/diet")
+          i.fas.fa-arrow-left.me-2
+          | Back to Diet Plans
+
+    // Diet Plan Header
+    .row.mb-4
+      .col-lg-8
+        .card.shadow-sm
+          .card-body
+            .row
+              .col-md-4
+                img.img-fluid.rounded(src=diet.image, alt=diet.title, style="height: 300px; object-fit: cover; width: 100%;")
+              .col-md-8
+                .d-flex.justify-content-between.align-items-start.mb-3
+                  div
+                    span.badge.bg-primary.me-2= diet.category.replace('_', ' ')
+                    span.badge.bg-secondary= diet.difficulty
+                  .rating
+                    .d-flex.align-items-center
+                      - for (let i = 1; i <= 5; i++)
+                        if i <= Math.floor(diet.rating.average)
+                          i.fas.fa-star.text-warning
+                        else if i === Math.ceil(diet.rating.average) && diet.rating.average % 1 !== 0
+                          i.fas.fa-star-half-alt.text-warning
+                        else
+                          i.far.fa-star.text-muted
+                      span.ms-2.text-muted (#{diet.rating.count} reviews)
+                
+                h1.display-5.mb-3= diet.title
+                p.lead.text-muted= diet.description
+                
+                .row.mb-3
+                  .col-sm-6
+                    .d-flex.align-items-center.mb-2
+                      i.fas.fa-calendar.text-primary.me-2
+                      strong Duration: 
+                      span.ms-1= diet.duration + ' days'
+                  .col-sm-6
+                    .d-flex.align-items-center.mb-2
+                      i.fas.fa-fire.text-danger.me-2
+                      strong Calories: 
+                      span.ms-1= diet.calories + ' cal/day'
+                
+                .d-flex.flex-wrap.gap-2.mb-3
+                  each benefit in diet.benefits
+                    span.badge.bg-success= benefit.replace('_', ' ')
+                
+                .d-flex.gap-2
+                  if user
+                    a.btn.btn-primary.btn-lg(href="/diet/" + diet._id + "/start")
+                      i.fas.fa-play.me-2
+                      | Start This Plan
+                  else
+                    a.btn.btn-primary.btn-lg(href="/auth/login")
+                      i.fas.fa-sign-in-alt.me-2
+                      | Login to Start Plan
+                  button.btn.btn-outline-primary.btn-lg(type="button", data-bs-toggle="modal", data-bs-target="#shareModal")
+                    i.fas.fa-share.me-2
+                    | Share
+
+      .col-lg-4
+        // Quick Stats Card
+        .card.shadow-sm.mb-4
+          .card-header.bg-primary.text-white
+            h5.mb-0 Quick Stats
+          .card-body
+            .row.text-center
+              .col-6.mb-3
+                .border-end
+                  h4.text-primary= diet.duration
+                  small.text-muted Days
+              .col-6.mb-3
+                h4.text-success= diet.calories
+                small.text-muted Calories/Day
+            .row.text-center
+              .col-6
+                h4.text-info= diet.difficulty.charAt(0).toUpperCase() + diet.difficulty.slice(1)
+                small.text-muted Difficulty
+              .col-6
+                h4.text-warning= diet.rating.average
+                small.text-muted Rating
+
+        // Nutritionist Info Card
+        if diet.nutritionist
+          .card.shadow-sm.mb-4
+            .card-header.bg-success.text-white
+              h5.mb-0 Created By
+            .card-body.text-center
+              img.rounded-circle.mb-3(src=diet.nutritionist.avatar || '/images/default-avatar.jpg', alt="Nutritionist", style="width: 80px; height: 80px; object-fit: cover;")
+              h6= diet.nutritionist.name
+              p.text-muted.mb-0 Certified Nutritionist
+
+    // Detailed Information Tabs
+    .row
+      .col-12
+        .card.shadow-sm
+          .card-header
+            ul.nav.nav-tabs.card-header-tabs(role="tablist")
+              li.nav-item(role="presentation")
+                button.nav-link.active#meals-tab(data-bs-toggle="tab", data-bs-target="#meals", type="button", role="tab")
+                  i.fas.fa-utensils.me-2
+                  | Meal Plan
+              li.nav-item(role="presentation")
+                button.nav-link#benefits-tab(data-bs-toggle="tab", data-bs-target="#benefits", type="button", role="tab")
+                  i.fas.fa-heart.me-2
+                  | Benefits
+              li.nav-item(role="presentation")
+                button.nav-link#guidelines-tab(data-bs-toggle="tab", data-bs-target="#guidelines", type="button", role="tab")
+                  i.fas.fa-clipboard-list.me-2
+                  | Guidelines
+              li.nav-item(role="presentation")
+                button.nav-link#reviews-tab(data-bs-toggle="tab", data-bs-target="#reviews", type="button", role="tab")
+                  i.fas.fa-star.me-2
+                  | Reviews
+          
+          .card-body
+            .tab-content#myTabContent
+              // Meals Tab
+              .tab-pane.fade.show.active#meals(role="tabpanel")
+                if diet.meals && diet.meals.length > 0
+                  .row
+                    each meal in diet.meals
+                      .col-md-6.col-lg-4.mb-4
+                        .card.h-100
+                          .card-body
+                            h6.card-title.text-primary= meal.name
+                            p.card-text= meal.description
+                            if meal.calories
+                              small.text-muted
+                                i.fas.fa-fire.me-1
+                                = meal.calories + ' calories'
+                else
+                  .text-center.py-5
+                    i.fas.fa-utensils.fa-3x.text-muted.mb-3
+                    h5.text-muted No meal details available
+                    p.text-muted This diet plan doesn't have detailed meal information yet.
+
+              // Benefits Tab
+              .tab-pane.fade#benefits(role="tabpanel")
+                .row
+                  .col-md-6
+                    h5.text-primary.mb-3 Health Benefits
+                    ul.list-unstyled
+                      each benefit in diet.benefits
+                        li.mb-2
+                          i.fas.fa-check-circle.text-success.me-2
+                          = benefit.replace('_', ' ')
+                  .col-md-6
+                    h5.text-primary.mb-3 What You'll Achieve
+                    .card.bg-light
+                      .card-body
+                        p.mb-2
+                          i.fas.fa-target.text-primary.me-2
+                          strong Goal: 
+                          = diet.category.replace('_', ' ')
+                        p.mb-2
+                          i.fas.fa-clock.text-primary.me-2
+                          strong Timeline: 
+                          = diet.duration + ' days'
+                        p.mb-0
+                          i.fas.fa-chart-line.text-primary.me-2
+                          strong Expected Results: 
+                          | Visible improvements within 2-3 weeks
+
+              // Guidelines Tab
+              .tab-pane.fade#guidelines(role="tabpanel")
+                .row
+                  .col-md-6
+                    h5.text-primary.mb-3 Do's
+                    ul.list-unstyled
+                      li.mb-2
+                        i.fas.fa-check.text-success.me-2
+                        | Follow the meal plan strictly
+                      li.mb-2
+                        i.fas.fa-check.text-success.me-2
+                        | Stay hydrated (8-10 glasses daily)
+                      li.mb-2
+                        i.fas.fa-check.text-success.me-2
+                        | Get adequate sleep (7-8 hours)
+                      li.mb-2
+                        i.fas.fa-check.text-success.me-2
+                        | Exercise regularly
+                      li.mb-2
+                        i.fas.fa-check.text-success.me-2
+                        | Track your progress
+                  .col-md-6
+                    h5.text-primary.mb-3 Don'ts
+                    ul.list-unstyled
+                      li.mb-2
+                        i.fas.fa-times.text-danger.me-2
+                        | Skip meals
+                      li.mb-2
+                        i.fas.fa-times.text-danger.me-2
+                        | Consume processed foods
+                      li.mb-2
+                        i.fas.fa-times.text-danger.me-2
+                        | Drink excessive alcohol
+                      li.mb-2
+                        i.fas.fa-times.text-danger.me-2
+                        | Overeat or undereat
+                      li.mb-2
+                        i.fas.fa-times.text-danger.me-2
+                        | Ignore portion sizes
+
+              // Reviews Tab
+              .tab-pane.fade#reviews(role="tabpanel")
+                .row
+                  .col-md-6
+                    h5.text-primary.mb-3 Overall Rating
+                    .text-center.mb-4
+                      .display-4.text-warning.mb-2= diet.rating.average
+                      .rating.mb-2
+                        - for (let i = 1; i <= 5; i++)
+                          if i <= Math.floor(diet.rating.average)
+                            i.fas.fa-star.text-warning.fa-lg
+                          else if i === Math.ceil(diet.rating.average) && diet.rating.average % 1 !== 0
+                            i.fas.fa-star-half-alt.text-warning.fa-lg
+                          else
+                            i.far.fa-star.text-muted.fa-lg
+                      p.text-muted Based on #{diet.rating.count} reviews
+                    
+                    if user
+                      h6.text-primary.mb-3 Rate This Diet Plan
+                      form#ratingForm
+                        .rating-input.mb-3
+                          - for (let i = 1; i <= 5; i++)
+                            i.far.fa-star.rating-star(data-rating=i, style="font-size: 1.5rem; cursor: pointer; margin-right: 5px;")
+                        textarea.form-control.mb-3(name="review", placeholder="Write your review...", rows="3")
+                        button.btn.btn-primary(type="submit") Submit Review
+                  .col-md-6
+                    h5.text-primary.mb-3 Recent Reviews
+                    .card.bg-light
+                      .card-body
+                        p.text-muted.text-center No reviews yet. Be the first to review this diet plan!
+
+    // Share Modal
+    .modal.fade#shareModal(tabindex="-1")
+      .modal-dialog
+        .modal-content
+          .modal-header
+            h5.modal-title Share Diet Plan
+            button.btn-close(type="button", data-bs-dismiss="modal")
+          .modal-body
+            p Share this diet plan with friends and family:
+            .input-group.mb-3
+              input.form-control#shareUrl(type="text", value=req.protocol + '://' + req.get('host') + req.originalUrl, readonly)
+              button.btn.btn-outline-secondary#copyUrl(type="button")
+                i.fas.fa-copy.me-2
+                | Copy Link
+            .d-flex.gap-2
+              a.btn.btn-primary(href="https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(req.protocol + '://' + req.get('host') + req.originalUrl), target="_blank")
+                i.fab.fa-facebook.me-2
+                | Facebook
+              a.btn.btn-info(href="https://twitter.com/intent/tweet?url=" + encodeURIComponent(req.protocol + '://' + req.get('host') + req.originalUrl), target="_blank")
+                i.fab.fa-twitter.me-2
+                | Twitter
+              a.btn.btn-success(href="https://wa.me/?text=" + encodeURIComponent("Check out this diet plan: " + req.protocol + '://' + req.get('host') + req.originalUrl), target="_blank")
+                i.fab.fa-whatsapp.me-2
+                | WhatsApp
+
+block head
+  style.
+    .rating-star:hover {
+      color: #ffc107 !important;
+    }
+    .rating-star.active {
+      color: #ffc107 !important;
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+    .nav-tabs .nav-link {
+      border-radius: 10px 10px 0 0;
+    }
+    .nav-tabs .nav-link.active {
+      background-color: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+    .badge {
+      font-size: 0.8rem;
+    }
+    .hover-card {
+      transition: transform 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+    }
+
+block scripts
+  script.
+    document.addEventListener('DOMContentLoaded', function() {
+      // Rating functionality
+      const ratingStars = document.querySelectorAll('.rating-star');
+      let selectedRating = 0;
+      
+      ratingStars.forEach((star, index) => {
+        star.addEventListener('click', function() {
+          selectedRating = index + 1;
+          updateRatingDisplay();
+        });
+        
+        star.addEventListener('mouseenter', function() {
+          highlightStars(index + 1);
+        });
+      });
+      
+      document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+        updateRatingDisplay();
+      });
+      
+      function highlightStars(count) {
+        ratingStars.forEach((star, index) => {
+          if (index < count) {
+            star.classList.remove('far');
+            star.classList.add('fas');
+            star.style.color = '#ffc107';
+          } else {
+            star.classList.remove('fas');
+            star.classList.add('far');
+            star.style.color = '#6c757d';
+          }
+        });
+      }
+      
+      function updateRatingDisplay() {
+        highlightStars(selectedRating);
+      }
+      
+      // Rating form submission
+      document.getElementById('ratingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (selectedRating === 0) {
+          alert('Please select a rating');
+          return;
+        }
+        
+        const review = this.querySelector('textarea[name="review"]').value;
+        
+        fetch(`/diet/#{diet._id}/rate`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: JSON.stringify({
+            rating: selectedRating,
+            review: review
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            showNotification('Thank you for your review!', 'success');
+            this.reset();
+            selectedRating = 0;
+            updateRatingDisplay();
+            // Reload page to show updated rating
+            setTimeout(() => location.reload(), 1500);
+          } else {
+            showNotification(data.message, 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showNotification('An error occurred while submitting your review', 'error');
+        });
+      });
+      
+      // Copy URL functionality
+      document.getElementById('copyUrl').addEventListener('click', function() {
+        const urlInput = document.getElementById('shareUrl');
+        urlInput.select();
+        urlInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        showNotification('Link copied to clipboard!', 'success');
+      });
+    });

@@ -1,0 +1,178 @@
+extends layout
+
+block content
+  .container-fluid
+    .row
+      // Sidebar
+      .col-md-3.col-lg-2.sidebar.bg-dark.text-white.min-vh-100
+        .sidebar-sticky
+          .p-3
+            h4.text-center.mb-4 FitLife
+            nav.nav.flex-column
+              a.nav-link(href="/dashboard") Dashboard
+              a.nav-link.active(href="/yoga") Yoga
+              a.nav-link(href="/workout") Workouts
+              a.nav-link(href="/diet") Diet Plans
+              a.nav-link(href="/recipes") Recipes
+              a.nav-link(href="/suggestions") Suggestions
+              a.nav-link(href="/users/profile") Profile
+              a.nav-link(href="/auth/logout") Logout
+
+      // Main content
+      .col-md-9.col-lg-10.main-content
+        .p-4
+          .d-flex.justify-content-between.align-items-center.mb-4
+            h1 Yoga & Meditation Center
+            a.btn.btn-success(href="/dashboard") ← Back to Home
+
+          .mb-4
+            p.lead Discover inner peace, flexibility, and mindfulness through guided practices
+
+          // Category cards
+          .row.g-4.mb-5
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.text-center.p-4
+                  img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM5QzI3QjAiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Yoga Poses", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+                  h5.card-title Yoga Poses
+                  p.card-text.text-muted 9 poses for all levels
+                  a.btn.btn-outline-primary(href="/yoga/poses") Explore Poses →
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.text-center.p-4
+                  img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Meditation", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+                  h5.card-title Meditation
+                  p.card-text.text-muted 6 techniques for mindfulness
+                  a.btn.btn-outline-primary(href="/yoga/meditation") Learn More →
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.text-center.p-4
+                  img.img-fluid.mb-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Benefits", style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;")
+                  h5.card-title Benefits
+                  p.card-text.text-muted Physical & mental wellness
+                  a.btn.btn-outline-primary(href="/yoga/benefits") Learn More →
+
+          // Yoga Poses Section
+          .row.mb-4
+            .col-12
+              .d-flex.align-items-center.mb-3
+                img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM5QzI3QjAiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Yoga Poses", style="width: 40px; height: 40px;")
+                div
+                  h3.mb-1 Yoga Poses (Asanas)
+                  p.text-muted.mb-0 Traditional poses for strength, flexibility, and inner peace
+
+          // Individual pose cards
+          .row.g-4
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.p-4
+                  .d-flex.align-items-center.mb-3
+                    img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiM2QzczODAiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Mountain Pose", style="width: 40px; height: 40px;")
+                    div
+                      h5.mb-1 Mountain Pose
+                      p.small.text-muted.mb-0 Tadasana
+                  
+                  .mb-3
+                    .d-flex.gap-2.flex-wrap
+                      span.badge.bg-primary.bg-opacity-10.text-primary Beginner
+                      span.badge.bg-pink.bg-opacity-10.text-pink 1 min
+                      span.badge.bg-info.bg-opacity-10.text-info Standing
+                  
+                  .mb-3
+                    h6.mb-2 Benefits:
+                    ul.list-unstyled.small
+                      li.mb-1 ✓ Improves posture and balance
+                      li.mb-1 ✓ Strengthens thighs, knees, and ankles
+                      li.mb-1 ✓ Increases awareness and focus
+                      li.mb-1 ✓ Reduces flat feet and sciatica
+                  
+                  .mb-3
+                    h6.mb-2 Instructions:
+                    p.small.text-muted Stand tall with feet together, arms at sides. Ground through feet and lengthen spine.
+                  
+                  a.btn.btn-outline-primary.btn-sm(href="/yoga/poses/mountain") Learn More →
+
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.p-4
+                  .d-flex.align-items-center.mb-3
+                    img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Tree Pose", style="width: 40px; height: 40px;")
+                    div
+                      h5.mb-1 Tree Pose
+                      p.small.text-muted.mb-0 Vrksasana
+                  
+                  .mb-3
+                    .d-flex.gap-2.flex-wrap
+                      span.badge.bg-primary.bg-opacity-10.text-primary Intermediate
+                      span.badge.bg-pink.bg-opacity-10.text-pink 2 min
+                      span.badge.bg-info.bg-opacity-10.text-info Balance
+                  
+                  .mb-3
+                    h6.mb-2 Benefits:
+                    ul.list-unstyled.small
+                      li.mb-1 ✓ Improves balance and stability
+                      li.mb-1 ✓ Strengthens legs and core
+                      li.mb-1 ✓ Enhances focus and concentration
+                      li.mb-1 ✓ Opens hips and stretches inner thighs
+                  
+                  .mb-3
+                    h6.mb-2 Instructions:
+                    p.small.text-muted Stand on one leg, place other foot on inner thigh, hands in prayer position.
+                  
+                  a.btn.btn-outline-primary.btn-sm(href="/yoga/poses/tree") Learn More →
+
+            .col-md-4
+              .card.h-100.border-0.shadow-sm.hover-card
+                .card-body.p-4
+                  .d-flex.align-items-center.mb-3
+                    img.me-3(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSIxMCIgeT0iMTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Downward Dog", style="width: 40px; height: 40px;")
+                    div
+                      h5.mb-1 Downward-Facing Dog
+                      p.small.text-muted.mb-0 Adho Mukha Svanasana
+                  
+                  .mb-3
+                    .d-flex.gap-2.flex-wrap
+                      span.badge.bg-primary.bg-opacity-10.text-primary Beginner
+                      span.badge.bg-pink.bg-opacity-10.text-pink 3 min
+                      span.badge.bg-info.bg-opacity-10.text-info Inversion
+                  
+                  .mb-3
+                    h6.mb-2 Benefits:
+                    ul.list-unstyled.small
+                      li.mb-1 ✓ Strengthens arms and shoulders
+                      li.mb-1 ✓ Stretches hamstrings and calves
+                      li.mb-1 ✓ Energizes the body
+                      li.mb-1 ✓ Improves circulation and digestion
+                  
+                  .mb-3
+                    h6.mb-2 Instructions:
+                    p.small.text-muted Start on hands and knees, tuck toes, lift hips up and back into inverted V-shape.
+                  
+                  a.btn.btn-outline-primary.btn-sm(href="/yoga/poses/downward-dog") Learn More →
+
+block head
+  style.
+    .sidebar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .sidebar .nav-link {
+      color: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      margin: 2px 0;
+      transition: all 0.3s ease;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .hover-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .main-content {
+      background-color: #f8f9fa;
+    }

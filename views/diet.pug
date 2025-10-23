@@ -1,0 +1,103 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.text-center.py-5
+            h1.display-4.mb-3 Diet Plans
+            p.lead Achieve your nutrition goals with personalized diet plans designed by certified nutritionists
+
+    // Filters Section
+    .row.mb-4
+      .col-12
+        .card
+          .card-body
+            form(action="/diet", method="GET")
+              .row.g-3
+                .col-md-3
+                  select.form-control(name="category")
+                    option(value="") All Categories
+                    option(value="weight_loss", selected=filters.category === 'weight_loss') Weight Loss
+                    option(value="muscle_gain", selected=filters.category === 'muscle_gain') Muscle Gain
+                    option(value="maintenance", selected=filters.category === 'maintenance') Maintenance
+                    option(value="keto", selected=filters.category === 'keto') Keto
+                    option(value="paleo", selected=filters.category === 'paleo') Paleo
+                    option(value="vegan", selected=filters.category === 'vegan') Vegan
+                    option(value="vegetarian", selected=filters.category === 'vegetarian') Vegetarian
+                    option(value="mediterranean", selected=filters.category === 'mediterranean') Mediterranean
+                    option(value="low_carb", selected=filters.category === 'low_carb') Low Carb
+                    option(value="high_protein", selected=filters.category === 'high_protein') High Protein
+                .col-md-3
+                  select.form-control(name="difficulty")
+                    option(value="") All Levels
+                    option(value="easy", selected=filters.difficulty === 'easy') Easy
+                    option(value="moderate", selected=filters.difficulty === 'moderate') Moderate
+                    option(value="challenging", selected=filters.difficulty === 'challenging') Challenging
+                .col-md-4
+                  input.form-control(type="text", name="search", placeholder="Search diet plans...", value=filters.search)
+                .col-md-2
+                  button.btn.btn-primary.w-100(type="submit") Filter
+
+    // Diet Plans Grid
+    .row.g-4
+      each diet in diets
+        .col-md-4
+          .card.h-100.shadow-sm.hover-card
+            img.card-img-top(src=diet.image, alt=diet.title, style="height: 200px; object-fit: cover;")
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                span.badge.bg-primary= diet.category.replace('_', ' ')
+                span.badge.bg-secondary= diet.difficulty
+              h5.card-title= diet.title
+              p.card-text.text-muted= diet.description.substring(0, 100) + '...'
+              .d-flex.justify-content-between.align-items-center.mb-3
+                small.text-muted
+                  i.fas.fa-calendar.me-1
+                  = diet.duration + ' days'
+                small.text-muted
+                  i.fas.fa-fire.me-1
+                  = diet.calories + ' cal'
+              .d-flex.flex-wrap.gap-1.mb-3
+                each benefit in diet.benefits.slice(0, 3)
+                  span.badge.bg-success= benefit.replace('_', ' ')
+                if diet.benefits.length > 3
+                  span.badge.bg-light.text-dark +#{diet.benefits.length - 3} more
+              .d-flex.gap-2
+                a.btn.btn-primary.btn-sm(href="/diet/" + diet._id) View Details
+                if user
+                  a.btn.btn-outline-primary.btn-sm(href="/diet/" + diet._id + "/start") Start Plan
+
+    // Pagination
+    if pagination.pages > 1
+      .row.mt-5
+        .col-12
+          nav(aria-label="Diet plans pagination")
+            ul.pagination.justify-content-center
+              if pagination.hasPrev
+                li.page-item
+                  a.page-link(href="?page=" + (pagination.page - 1)) Previous
+              - for (let i = 1; i <= pagination.pages; i++)
+                li.page-item(class=i === pagination.page ? 'active' : '')
+                  a.page-link(href="?page=" + i)= i
+              if pagination.hasNext
+                li.page-item
+                  a.page-link(href="?page=" + (pagination.page + 1)) Next
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .hover-card {
+      transition: transform 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }

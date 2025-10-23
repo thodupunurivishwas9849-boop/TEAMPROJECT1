@@ -1,0 +1,94 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.text-center.py-5
+            h1.display-4.mb-3 Yoga Poses
+            p.lead Master the fundamental poses for all levels of practice
+
+    // Poses Grid
+    .row.g-4
+      each pose in poses
+        .col-md-6.col-lg-4
+          .card.h-100.shadow-sm.hover-card
+            img.card-img-top(src=pose.image, alt=pose.name, style="height: 200px; object-fit: cover;")
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                h5.card-title.mb-0= pose.name
+                span.badge.bg-primary= pose.difficulty
+              p.card-text.text-muted= pose.description
+              .mb-3
+                small.text-muted
+                  i.fas.fa-clock.me-1
+                  | Duration: #{pose.duration}
+              .mb-3
+                h6 Benefits:
+                ul.list-unstyled.small
+                  each benefit in pose.benefits
+                    li
+                      i.fas.fa-check.text-success.me-2
+                      | #{benefit}
+              .d-grid
+                button.btn.btn-outline-primary(type="button", data-bs-toggle="modal", data-bs-target="#poseModal" + pose._id) View Instructions
+
+    // Modals for each pose
+    each pose in poses
+      .modal.fade(id="poseModal" + pose._id, tabindex="-1", aria-labelledby="poseModalLabel" + pose._id, aria-hidden="true")
+        .modal-dialog.modal-lg
+          .modal-content
+            .modal-header
+              h5.modal-title(id="poseModalLabel" + pose._id)= pose.name
+              button.btn-close(type="button", data-bs-dismiss="modal", aria-label="Close")
+            .modal-body
+              .row
+                .col-md-6
+                  img.img-fluid(src=pose.image, alt=pose.name, style="border-radius: 10px;")
+                .col-md-6
+                  h6 Description:
+                  p= pose.description
+                  h6.mt-3 Benefits:
+                  ul
+                    each benefit in pose.benefits
+                      li= benefit
+                  h6.mt-3 Instructions:
+                  ol
+                    each instruction in pose.instructions
+                      li= instruction
+            .modal-footer
+              button.btn.btn-secondary(type="button", data-bs-dismiss="modal") Close
+
+    .text-center.mt-4
+      a.btn.btn-outline-secondary(href="/yoga") Back to Yoga
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    }
+    .btn-outline-primary {
+      border-color: #667eea;
+      color: #667eea;
+    }
+    .btn-outline-primary:hover {
+      background-color: #667eea;
+      border-color: #667eea;
+    }

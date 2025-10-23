@@ -1,0 +1,127 @@
+extends layout
+
+block content
+  .container-fluid.min-vh-100.d-flex.align-items-center(style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);")
+    .container
+      .row.justify-content-center
+        .col-md-10.col-lg-8
+          .card.shadow-lg.border-0(style="border-radius: 20px;")
+            .card-body.p-5
+              .row
+                // Left side - Welcome content
+                .col-md-6.d-flex.flex-column.justify-content-center.pe-4
+                  .text-center.mb-4
+                    .mb-3
+                      img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Join Community", style="width: 80px; height: 80px;")
+                    h3.mb-2 Join Our Community
+                    p.text-muted.mb-4 Start your personalized wellness journey with smart recommendations tailored to your health needs
+                  
+                  .row.g-3
+                    .col-12
+                      .d-flex.align-items-center.p-3.bg-light.rounded
+                        .me-3
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Free Access", style="width: 30px; height: 30px;")
+                        div
+                          h6.mb-1 Free Access
+                          p.small.mb-0.text-muted No credit card required
+                    .col-12
+                      .d-flex.align-items-center.p-3.bg-light.rounded
+                        .me-3
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiM2NjdFRUEiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="AI-Powered", style="width: 30px; height: 30px;")
+                        div
+                          h6.mb-1 AI-Powered
+                          p.small.mb-0.text-muted Smart health insights
+                    .col-12
+                      .d-flex.align-items-center.p-3.bg-light.rounded
+                        .me-3
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTUiIGN5PSIxNSIgcj0iMTUiIGZpbGw9IiNGRjk5MzMiLz4KPHN2ZyB4PSI3LjUiIHk9IjcuNSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE1IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyUzYuNDggMjIgMTIgMjJTMjIgMTcuNTIgMjIgMTJUMTcuNTIgMiAxMiAyWiIvPgo8L3N2Zz4KPC9zdmc+", alt="Progress Tracking", style="width: 30px; height: 30px;")
+                        div
+                          h6.mb-1 Progress Tracking
+                          p.small.mb-0.text-muted Monitor your wellness journey
+
+                // Right side - Registration form
+                .col-md-6.ps-4
+                  .text-center.mb-4
+                    .mb-3
+                      img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTAiIGZpbGw9IiM0Q0FGNTUiLz4KPHN2ZyB4PSIxNSIgeT0iMTUiIHdpZHRoPSIzMCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMlM2LjQ4IDIyIDEyIDIyUzIyIDE3LjUyIDIyIDEyUzE3LjUyIDIgMTIgMloiLz4KPC9zdmc+Cjwvc3ZnPg==", alt="Create Account", style="width: 60px; height: 60px;")
+                    h3.mb-2 Create Account
+                    p.text-muted.mb-0 Begin your wellness transformation
+                  
+                  form(action="/auth/register", method="POST")
+                    .mb-3
+                      label.form-label(for="name") Full Name
+                      .input-group
+                        span.input-group-text
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTggOEM5LjY1NyA4IDExIDYuNjU3IDExIDVDMTEgMy4zNDMgOS42NTcgMiA4IDJTNCAzLjM0MyA0IDVDNCA2LjY1NyA1LjM0MyA4IDggOFpNOCA5QzUuMjM5IDkgMyAxMS4yMzkgMyAxNFYxNUgxM1YxNEMxMyAxMS4yMzkgMTAuNzYxIDkgOCA5WiIgZmlsbD0iIzRDQUY1NSIvPgo8L3N2Zz4K", alt="Name", style="width: 16px; height: 16px;")
+                        input.form-control(type="text", id="name", name="name", placeholder="Enter your full name", required, value=name || '')
+                    
+                    .mb-3
+                      label.form-label(for="email") Email Address
+                      .input-group
+                        span.input-group-text
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIgNEMxLjQ0NyA0IDEgNC40NDcgMSA1VjExQzEgMTEuNTUzIDEuNDQ3IDEyIDIgMTJIMTRDMTQuNTUzIDEyIDE1IDExLjU1MyAxNSAxMVY1QzE1IDQuNDQ3IDE0LjU1MyA0IDE0IDRIMlpNMiA1SDE0VjExSDJWNU0zIDZIMTNWMTBIM1Y2WiIgZmlsbD0iIzRDQUY1NSIvPgo8L3N2Zz4K", alt="Email", style="width: 16px; height: 16px;")
+                        input.form-control(type="email", id="email", name="email", placeholder="Enter your email", required, value=email || '')
+                    
+                    .mb-3
+                      label.form-label(for="password") Password
+                      .input-group
+                        span.input-group-text
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTggMUM2LjM0IDMgNC4zNCA0IDIgNEMxLjQ0NyA0IDEgNC40NDcgMSA1VjEzQzEgMTMuNTUzIDEuNDQ3IDE0IDIgMTRIMTRDMTQuNTUzIDE0IDE1IDEzLjU1MyAxNSAxM1Y1QzE1IDQuNDQ3IDE0LjU1MyA0IDE0IDRDMTEuNjYgNCA5LjY2IDMgOCAxWk0yIDVIMTRWMTNIMlY1Wk04IDdDMSA3IDEgOCAxIDhTMSA5IDggOVMxNSA4IDE1IDhTMTUgNyA4IDdaIiBmaWxsPSIjNENBRjU1Ii8+Cjwvc3ZnPgo=", alt="Password", style="width: 16px; height: 16px;")
+                        input.form-control(type="password", id="password", name="password", placeholder="Create a secure password", required)
+                    
+                    .row.mb-3
+                      .col-6
+                        label.form-label(for="age") Age
+                        input.form-control(type="number", id="age", name="age", placeholder="25", min="13", max="120", required, value=age || '')
+                      .col-6
+                        label.form-label(for="gender") Gender
+                        select.form-select(id="gender", name="gender", required)
+                          option(value="", selected=!gender) Select Gender
+                          option(value="male", selected=gender==='male') Male
+                          option(value="female", selected=gender==='female') Female
+                          option(value="other", selected=gender==='other') Other
+                    
+                    .mb-3
+                      label.form-label(for="goals") Health Goals (Optional)
+                      .input-group
+                        span.input-group-text
+                          img(src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIgMkgyVjE0SDJWMTJIMTRWMTRIMTRWMkgxNFYySDJaTTMgM1YxMUgxM1YzSDNaIiBmaWxsPSIjNENBRjU1Ii8+Cjwvc3ZnPgo=", alt="Goals", style="width: 16px; height: 16px;")
+                        textarea.form-control(id="goals", name="goals", rows="3", placeholder="(helps us personalize recommendations) e.g., weight loss, stress reduction, better sleep, diabetes management...") #{goals || ''}
+                    
+                    .d-grid.mb-3
+                      button.btn.btn-success.btn-lg(type="submit", style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); border: none; border-radius: 10px;") Start Your Wellness Journey
+                    
+                    .text-center
+                      p.mb-0 Already have an account? 
+                        a.text-decoration-none(href="/auth/login", style="color: #4CAF50;") Sign In Instead →
+                    
+                    .text-center.mt-3
+                      p.small.text-muted By creating an account, you agree to our 
+                        a(href="#", style="color: #4CAF50;") Terms of Service 
+                        | and 
+                        a(href="#", style="color: #4CAF50;") Privacy Policy
+
+block head
+  style.
+    .card {
+      border: none;
+      border-radius: 20px;
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+      border: none;
+    }
+    .btn-success:hover {
+      background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+    }
+    .input-group-text {
+      background-color: #f8f9fa;
+      border-right: none;
+    }
+    .form-control, .form-select {
+      border-left: none;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #4CAF50;
+      box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+    }

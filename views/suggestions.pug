@@ -1,0 +1,158 @@
+extends layout
+
+block content
+  .container.py-4
+    // Header Section
+    .row.mb-4
+      .col-12
+        .card.bg-gradient-primary.text-white
+          .card-body.text-center.py-5
+            h1.display-4.mb-3 Health & Fitness Tips
+            p.lead Get expert advice, motivation, and insights to enhance your wellness journey
+
+    // Filters Section
+    .row.mb-4
+      .col-12
+        .card
+          .card-body
+            form(action="/suggestions", method="GET")
+              .row.g-3
+                .col-md-2
+                  select.form-control(name="category")
+                    option(value="") All Categories
+                    option(value="fitness", selected=filters.category === 'fitness') Fitness
+                    option(value="nutrition", selected=filters.category === 'nutrition') Nutrition
+                    option(value="wellness", selected=filters.category === 'wellness') Wellness
+                    option(value="motivation", selected=filters.category === 'motivation') Motivation
+                    option(value="tips", selected=filters.category === 'tips') Tips
+                    option(value="lifestyle", selected=filters.category === 'lifestyle') Lifestyle
+                    option(value="health", selected=filters.category === 'health') Health
+                    option(value="mindfulness", selected=filters.category === 'mindfulness') Mindfulness
+                .col-md-2
+                  select.form-control(name="type")
+                    option(value="") All Types
+                    option(value="tip", selected=filters.type === 'tip') Tip
+                    option(value="advice", selected=filters.type === 'advice') Advice
+                    option(value="warning", selected=filters.type === 'warning') Warning
+                    option(value="motivation", selected=filters.type === 'motivation') Motivation
+                    option(value="fact", selected=filters.type === 'fact') Fact
+                    option(value="myth_busting", selected=filters.type === 'myth_busting') Myth Busting
+                    option(value="recipe", selected=filters.type === 'recipe') Recipe
+                    option(value="exercise", selected=filters.type === 'exercise') Exercise
+                .col-md-2
+                  select.form-control(name="priority")
+                    option(value="") All Priorities
+                    option(value="low", selected=filters.priority === 'low') Low
+                    option(value="medium", selected=filters.priority === 'medium') Medium
+                    option(value="high", selected=filters.priority === 'high') High
+                    option(value="urgent", selected=filters.priority === 'urgent') Urgent
+                .col-md-2
+                  select.form-control(name="targetAudience")
+                    option(value="") All Audiences
+                    option(value="all", selected=filters.targetAudience === 'all') All
+                    option(value="beginner", selected=filters.targetAudience === 'beginner') Beginner
+                    option(value="intermediate", selected=filters.targetAudience === 'intermediate') Intermediate
+                    option(value="advanced", selected=filters.targetAudience === 'advanced') Advanced
+                    option(value="weight_loss", selected=filters.targetAudience === 'weight_loss') Weight Loss
+                    option(value="muscle_gain", selected=filters.targetAudience === 'muscle_gain') Muscle Gain
+                    option(value="general_fitness", selected=filters.targetAudience === 'general_fitness') General Fitness
+                .col-md-2
+                  select.form-control(name="featured")
+                    option(value="") All Posts
+                    option(value="true", selected=filters.featured === 'true') Featured Only
+                .col-md-2
+                  .d-flex.gap-2
+                    input.form-control(type="text", name="search", placeholder="Search tips...", value=filters.search)
+                    button.btn.btn-primary(type="submit") Filter
+
+    // Suggestions Grid
+    .row.g-4
+      each suggestion in suggestions
+        .col-md-6
+          .card.h-100.shadow-sm.hover-card
+            if suggestion.image
+              img.card-img-top(src=suggestion.image, alt=suggestion.title, style="height: 200px; object-fit: cover;")
+            .card-body
+              .d-flex.justify-content-between.align-items-start.mb-2
+                span.badge.bg-primary= suggestion.category
+                span.badge.bg-secondary= suggestion.type.replace('_', ' ')
+                if suggestion.isFeatured
+                  span.badge.bg-warning Featured
+              h5.card-title= suggestion.title
+              p.card-text.text-muted= suggestion.content.substring(0, 150) + '...'
+              .d-flex.justify-content-between.align-items-center.mb-3
+                small.text-muted
+                  i.fas.fa-user.me-1
+                  | FitLife Team
+                small.text-muted
+                  i.fas.fa-star.me-1
+                  = suggestion.rating.average + ' (' + suggestion.rating.count + ')'
+                small.text-muted
+                  i.fas.fa-thumbs-up.me-1
+                  = suggestion.rating.count + ' likes'
+              .d-flex.flex-wrap.gap-1.mb-3
+                each tag in suggestion.tags.slice(0, 3)
+                  span.badge.bg-light.text-dark= tag
+                if suggestion.tags.length > 3
+                  span.badge.bg-light.text-dark +#{suggestion.tags.length - 3} more
+              .d-flex.gap-2
+                a.btn.btn-primary.btn-sm(href="/suggestions/" + suggestion._id) Read More
+                if user
+                  button.btn.btn-outline-primary.btn-sm(onclick=`likeSuggestion('${suggestion._id}')`)
+                    i.fas.fa-thumbs-up.me-1
+                    | Like
+
+    // Pagination
+    if pagination.pages > 1
+      .row.mt-5
+        .col-12
+          nav(aria-label="Suggestions pagination")
+            ul.pagination.justify-content-center
+              if pagination.hasPrev
+                li.page-item
+                  a.page-link(href="?page=" + (pagination.page - 1)) Previous
+              - for (let i = 1; i <= pagination.pages; i++)
+                li.page-item(class=i === pagination.page ? 'active' : '')
+                  a.page-link(href="?page=" + i)= i
+              if pagination.hasNext
+                li.page-item
+                  a.page-link(href="?page=" + (pagination.page + 1)) Next
+
+block head
+  style.
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .hover-card {
+      transition: transform 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+
+block scripts
+  script.
+    function likeSuggestion(suggestionId) {
+      fetch(`/suggestions/${suggestionId}/like`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          location.reload();
+        } else {
+          alert(data.message);
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while liking the suggestion');
+      });
+    }

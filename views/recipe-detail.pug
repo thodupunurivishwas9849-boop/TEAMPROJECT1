@@ -1,0 +1,451 @@
+extends layout
+
+block content
+  .container.py-4
+    // Back Button
+    .row.mb-3
+      .col-12
+        a.btn.btn-outline-secondary(href="/recipes")
+          i.fas.fa-arrow-left.me-2
+          | Back to Recipes
+
+    // Recipe Header
+    .row.mb-4
+      .col-lg-8
+        .card.shadow-sm
+          .card-body
+            .row
+              .col-md-4
+                img.img-fluid.rounded(src=recipe.image, alt=recipe.title, style="height: 300px; object-fit: cover; width: 100%;")
+              .col-md-8
+                .d-flex.justify-content-between.align-items-start.mb-3
+                  div
+                    span.badge.bg-primary.me-2= recipe.category.charAt(0).toUpperCase() + recipe.category.slice(1)
+                    span.badge.bg-secondary= recipe.difficulty.charAt(0).toUpperCase() + recipe.difficulty.slice(1)
+                  .rating
+                    .d-flex.align-items-center
+                      - for (let i = 1; i <= 5; i++)
+                        if i <= Math.floor(recipe.rating.average)
+                          i.fas.fa-star.text-warning
+                        else if i === Math.ceil(recipe.rating.average) && recipe.rating.average % 1 !== 0
+                          i.fas.fa-star-half-alt.text-warning
+                        else
+                          i.far.fa-star.text-muted
+                      span.ms-2.text-muted (#{recipe.rating.count} reviews)
+                
+                h1.display-5.mb-3= recipe.title
+                p.lead.text-muted= recipe.description
+                
+                .row.mb-3
+                  .col-sm-4
+                    .d-flex.align-items-center.mb-2
+                      i.fas.fa-clock.text-primary.me-2
+                      strong Prep: 
+                      span.ms-1= recipe.prepTime + ' min'
+                  .col-sm-4
+                    .d-flex.align-items-center.mb-2
+                      i.fas.fa-fire.text-danger.me-2
+                      strong Cook: 
+                      span.ms-1= recipe.cookTime + ' min'
+                  .col-sm-4
+                    .d-flex.align-items-center.mb-2
+                      i.fas.fa-users.text-success.me-2
+                      strong Serves: 
+                      span.ms-1= recipe.servings
+                
+                .d-flex.flex-wrap.gap-2.mb-3
+                  each tag in recipe.dietaryTags
+                    span.badge.bg-success= tag.replace('_', ' ')
+                
+                .d-flex.gap-2
+                  if user
+                    button.btn.btn-primary.btn-lg(type="button", onclick="saveRecipe()")
+                      i.fas.fa-bookmark.me-2
+                      | Save Recipe
+                  else
+                    a.btn.btn-primary.btn-lg(href="/auth/login")
+                      i.fas.fa-sign-in-alt.me-2
+                      | Login to Save Recipe
+                  button.btn.btn-outline-primary.btn-lg(type="button", data-bs-toggle="modal", data-bs-target="#shareModal")
+                    i.fas.fa-share.me-2
+                    | Share
+
+      .col-lg-4
+        // Quick Stats Card
+        .card.shadow-sm.mb-4
+          .card-header.bg-primary.text-white
+            h5.mb-0 Quick Stats
+          .card-body
+            .row.text-center
+              .col-6.mb-3
+                .border-end
+                  h4.text-primary= recipe.prepTime + recipe.cookTime
+                  small.text-muted Total Time
+              .col-6.mb-3
+                h4.text-success= recipe.nutrition.calories
+                small.text-muted Calories
+            .row.text-center
+              .col-6
+                h4.text-info= recipe.servings
+                small.text-muted Servings
+              .col-6
+                h4.text-warning= recipe.rating.average
+                small.text-muted Rating
+
+        // Nutrition Facts Card
+        .card.shadow-sm.mb-4
+          .card-header.bg-success.text-white
+            h5.mb-0 Nutrition Facts
+          .card-body
+            .row.text-center
+              .col-6.mb-2
+                .border-end
+                  h6.text-primary= recipe.nutrition.protein + 'g'
+                  small.text-muted Protein
+              .col-6.mb-2
+                h6.text-warning= recipe.nutrition.carbs + 'g'
+                small.text-muted Carbs
+            .row.text-center
+              .col-6
+                h6.text-danger= recipe.nutrition.fat + 'g'
+                small.text-muted Fat
+              .col-6
+                h6.text-success= recipe.nutrition.fiber + 'g'
+                small.text-muted Fiber
+
+    // Detailed Information Tabs
+    .row
+      .col-12
+        .card.shadow-sm
+          .card-header
+            ul.nav.nav-tabs.card-header-tabs(role="tablist")
+              li.nav-item(role="presentation")
+                button.nav-link.active#ingredients-tab(data-bs-toggle="tab", data-bs-target="#ingredients", type="button", role="tab")
+                  i.fas.fa-list.me-2
+                  | Ingredients
+              li.nav-item(role="presentation")
+                button.nav-link#instructions-tab(data-bs-toggle="tab", data-bs-target="#instructions", type="button", role="tab")
+                  i.fas.fa-clipboard-list.me-2
+                  | Instructions
+              li.nav-item(role="presentation")
+                button.nav-link#nutrition-tab(data-bs-toggle="tab", data-bs-target="#nutrition", type="button", role="tab")
+                  i.fas.fa-chart-pie.me-2
+                  | Nutrition
+              li.nav-item(role="presentation")
+                button.nav-link#reviews-tab(data-bs-toggle="tab", data-bs-target="#reviews", type="button", role="tab")
+                  i.fas.fa-star.me-2
+                  | Reviews
+          
+          .card-body
+            .tab-content#myTabContent
+              // Ingredients Tab
+              .tab-pane.fade.show.active#ingredients(role="tabpanel")
+                .row
+                  .col-md-6
+                    h5.text-primary.mb-3 Ingredients List
+                    ul.list-unstyled
+                      each ingredient in recipe.ingredients
+                        li.mb-2
+                          i.fas.fa-check-circle.text-success.me-2
+                          = ingredient
+                  .col-md-6
+                    h5.text-primary.mb-3 Recipe Info
+                    .card.bg-light
+                      .card-body
+                        p.mb-2
+                          i.fas.fa-utensils.text-primary.me-2
+                          strong Category: 
+                          = recipe.category.charAt(0).toUpperCase() + recipe.category.slice(1)
+                        p.mb-2
+                          i.fas.fa-globe.text-primary.me-2
+                          strong Cuisine: 
+                          = recipe.cuisine.charAt(0).toUpperCase() + recipe.cuisine.slice(1)
+                        p.mb-2
+                          i.fas.fa-signal.text-primary.me-2
+                          strong Difficulty: 
+                          = recipe.difficulty.charAt(0).toUpperCase() + recipe.difficulty.slice(1)
+                        p.mb-0
+                          i.fas.fa-users.text-primary.me-2
+                          strong Servings: 
+                          = recipe.servings
+
+              // Instructions Tab
+              .tab-pane.fade#instructions(role="tabpanel")
+                .row
+                  .col-md-8
+                    h5.text-primary.mb-3 Cooking Instructions
+                    ol.list-group.list-group-numbered
+                      each instruction, index in recipe.instructions
+                        li.list-group-item.d-flex.align-items-start
+                          .ms-2.me-auto
+                            .fw-bold Step #{index + 1}
+                            = instruction
+                  .col-md-4
+                    h5.text-primary.mb-3 Cooking Tips
+                    .card.bg-light
+                      .card-body
+                        ul.list-unstyled
+                          li.mb-2
+                            i.fas.fa-lightbulb.text-warning.me-2
+                            | Preheat your oven/pan before cooking
+                          li.mb-2
+                            i.fas.fa-lightbulb.text-warning.me-2
+                            | Taste and adjust seasoning as needed
+                          li.mb-2
+                            i.fas.fa-lightbulb.text-warning.me-2
+                            | Let meat rest before slicing
+                          li.mb-0
+                            i.fas.fa-lightbulb.text-warning.me-2
+                            | Use fresh ingredients for best flavor
+
+              // Nutrition Tab
+              .tab-pane.fade#nutrition(role="tabpanel")
+                .row
+                  .col-md-6
+                    h5.text-primary.mb-3 Nutritional Breakdown
+                    .card.bg-light
+                      .card-body
+                        .row.text-center
+                          .col-6.mb-3
+                            .border-end
+                              h4.text-primary= recipe.nutrition.calories
+                              small.text-muted Calories
+                          .col-6.mb-3
+                            h4.text-success= recipe.nutrition.protein + 'g'
+                            small.text-muted Protein
+                        .row.text-center
+                          .col-6
+                            h4.text-warning= recipe.nutrition.carbs + 'g'
+                            small.text-muted Carbohydrates
+                          .col-6
+                            h4.text-danger= recipe.nutrition.fat + 'g'
+                            small.text-muted Fat
+                        .row.text-center.mt-3
+                          .col-12
+                            h4.text-info= recipe.nutrition.fiber + 'g'
+                            small.text-muted Fiber
+                  .col-md-6
+                    h5.text-primary.mb-3 Health Benefits
+                    ul.list-unstyled
+                      each tag in recipe.dietaryTags
+                        li.mb-2
+                          i.fas.fa-check-circle.text-success.me-2
+                          = tag.replace('_', ' ').charAt(0).toUpperCase() + tag.replace('_', ' ').slice(1) + ' friendly'
+                    .card.bg-success.text-white.mt-3
+                      .card-body
+                        h6.mb-2
+                          i.fas.fa-heart.me-2
+                          | Health Score
+                        .progress.mb-2(style="height: 20px;")
+                          .progress-bar.bg-white.text-success(role="progressbar", style="width: 85%", aria-valuenow="85", aria-valuemin="0", aria-valuemax="100")
+                            | 85%
+                        small This recipe is high in nutrients and low in processed ingredients
+
+              // Reviews Tab
+              .tab-pane.fade#reviews(role="tabpanel")
+                .row
+                  .col-md-6
+                    h5.text-primary.mb-3 Overall Rating
+                    .text-center.mb-4
+                      .display-4.text-warning.mb-2= recipe.rating.average
+                      .rating.mb-2
+                        - for (let i = 1; i <= 5; i++)
+                          if i <= Math.floor(recipe.rating.average)
+                            i.fas.fa-star.text-warning.fa-lg
+                          else if i === Math.ceil(recipe.rating.average) && recipe.rating.average % 1 !== 0
+                            i.fas.fa-star-half-alt.text-warning.fa-lg
+                          else
+                            i.far.fa-star.text-muted.fa-lg
+                      p.text-muted Based on #{recipe.rating.count} reviews
+                    
+                    if user
+                      h6.text-primary.mb-3 Rate This Recipe
+                      form#ratingForm
+                        .rating-input.mb-3
+                          - for (let i = 1; i <= 5; i++)
+                            i.far.fa-star.rating-star(data-rating=i, style="font-size: 1.5rem; cursor: pointer; margin-right: 5px;")
+                        textarea.form-control.mb-3(name="comment", placeholder="Write your review...", rows="3")
+                        button.btn.btn-primary(type="submit") Submit Review
+                  .col-md-6
+                    h5.text-primary.mb-3 Recent Reviews
+                    .card.bg-light
+                      .card-body
+                        p.text-muted.text-center No reviews yet. Be the first to review this recipe!
+
+    // Share Modal
+    .modal.fade#shareModal(tabindex="-1")
+      .modal-dialog
+        .modal-content
+          .modal-header
+            h5.modal-title Share Recipe
+            button.btn-close(type="button", data-bs-dismiss="modal")
+          .modal-body
+            p Share this recipe with friends and family:
+            .input-group.mb-3
+              input.form-control#shareUrl(type="text", value=req.protocol + '://' + req.get('host') + req.originalUrl, readonly)
+              button.btn.btn-outline-secondary#copyUrl(type="button")
+                i.fas.fa-copy.me-2
+                | Copy Link
+            .d-flex.gap-2
+              a.btn.btn-primary(href="https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(req.protocol + '://' + req.get('host') + req.originalUrl), target="_blank")
+                i.fab.fa-facebook.me-2
+                | Facebook
+              a.btn.btn-info(href="https://twitter.com/intent/tweet?url=" + encodeURIComponent(req.protocol + '://' + req.get('host') + req.originalUrl), target="_blank")
+                i.fab.fa-twitter.me-2
+                | Twitter
+              a.btn.btn-success(href="https://wa.me/?text=" + encodeURIComponent("Check out this recipe: " + req.protocol + '://' + req.get('host') + req.originalUrl), target="_blank")
+                i.fab.fa-whatsapp.me-2
+                | WhatsApp
+
+block head
+  style.
+    .rating-star:hover {
+      color: #ffc107 !important;
+    }
+    .rating-star.active {
+      color: #ffc107 !important;
+    }
+    .card {
+      border: none;
+      border-radius: 15px;
+    }
+    .nav-tabs .nav-link {
+      border-radius: 10px 10px 0 0;
+    }
+    .nav-tabs .nav-link.active {
+      background-color: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+    .badge {
+      font-size: 0.8rem;
+    }
+    .hover-card {
+      transition: transform 0.3s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-5px);
+    }
+    .list-group-numbered > li::before {
+      content: counter(list-item) ". ";
+      font-weight: bold;
+    }
+
+block scripts
+  script.
+    document.addEventListener('DOMContentLoaded', function() {
+      // Rating functionality
+      const ratingStars = document.querySelectorAll('.rating-star');
+      let selectedRating = 0;
+      
+      ratingStars.forEach((star, index) => {
+        star.addEventListener('click', function() {
+          selectedRating = index + 1;
+          updateRatingDisplay();
+        });
+        
+        star.addEventListener('mouseenter', function() {
+          highlightStars(index + 1);
+        });
+      });
+      
+      document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+        updateRatingDisplay();
+      });
+      
+      function highlightStars(count) {
+        ratingStars.forEach((star, index) => {
+          if (index < count) {
+            star.classList.remove('far');
+            star.classList.add('fas');
+            star.style.color = '#ffc107';
+          } else {
+            star.classList.remove('fas');
+            star.classList.add('far');
+            star.style.color = '#6c757d';
+          }
+        });
+      }
+      
+      function updateRatingDisplay() {
+        highlightStars(selectedRating);
+      }
+      
+      // Rating form submission
+      document.getElementById('ratingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (selectedRating === 0) {
+          alert('Please select a rating');
+          return;
+        }
+        
+        const comment = this.querySelector('textarea[name="comment"]').value;
+        
+        fetch(`/recipes/#{recipe._id}/rate`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: JSON.stringify({
+            rating: selectedRating,
+            comment: comment
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            showNotification('Thank you for your review!', 'success');
+            this.reset();
+            selectedRating = 0;
+            updateRatingDisplay();
+            // Reload page to show updated rating
+            setTimeout(() => location.reload(), 1500);
+          } else {
+            showNotification(data.message, 'error');
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          showNotification('An error occurred while submitting your review', 'error');
+        });
+      });
+      
+      // Copy URL functionality
+      document.getElementById('copyUrl').addEventListener('click', function() {
+        const urlInput = document.getElementById('shareUrl');
+        urlInput.select();
+        urlInput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        showNotification('Link copied to clipboard!', 'success');
+      });
+    });
+
+    // Save recipe functionality
+    function saveRecipe() {
+      if (!#{user ? 'true' : 'false'}) {
+        window.location.href = '/auth/login';
+        return;
+      }
+      
+      fetch(`/recipes/#{recipe._id}/save`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          showNotification('Recipe saved to your collection!', 'success');
+        } else {
+          showNotification(data.message, 'error');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        showNotification('An error occurred while saving the recipe', 'error');
+      });
+    }

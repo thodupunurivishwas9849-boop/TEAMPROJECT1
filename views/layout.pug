@@ -1,0 +1,138 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    meta(http-equiv="X-UA-Compatible", content="ie=edge")
+    title= title || 'FitLife - Your Complete Fitness Journey'
+    
+    // Bootstrap CSS
+    link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css", rel="stylesheet")
+    // Font Awesome
+    link(href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css", rel="stylesheet")
+    // Custom CSS
+    link(href="/css/style.css", rel="stylesheet")
+    
+    block head
+
+  body
+    // Navigation
+    nav.navbar.navbar-expand-lg.navbar-dark.bg-primary.fixed-top
+      .container
+        a.navbar-brand(href="/")
+          i.fas.fa-dumbbell.me-2
+          | FitLife
+        
+        button.navbar-toggler(type="button", data-bs-toggle="collapse", data-bs-target="#navbarNav")
+          span.navbar-toggler-icon
+        
+        .collapse.navbar-collapse#navbarNav
+          ul.navbar-nav.me-auto
+            li.nav-item
+              a.nav-link(href="/") Home
+            li.nav-item
+              a.nav-link(href="/yoga") Yoga
+            li.nav-item
+              a.nav-link(href="/workout") Workouts
+            li.nav-item
+              a.nav-link(href="/diet") Diet Plans
+            li.nav-item
+              a.nav-link(href="/recipes") Recipes
+            li.nav-item
+              a.nav-link(href="/suggestions") Tips & Advice
+          
+          ul.navbar-nav
+            if user
+              li.nav-item.dropdown
+                a.nav-link.dropdown-toggle(href="#", role="button", data-bs-toggle="dropdown")
+                  img.rounded-circle.me-2(src=user.avatar, alt="Avatar", width="30", height="30")
+                  = user.name
+                ul.dropdown-menu
+                  li
+                    a.dropdown-item(href="/users/profile")
+                      i.fas.fa-user.me-2
+                      | Profile
+                  li
+                    a.dropdown-item(href="/dashboard")
+                      i.fas.fa-tachometer-alt.me-2
+                      | Dashboard
+                  if user.role === 'admin'
+                    li
+                      hr.dropdown-divider
+                    li
+                      a.dropdown-item(href="/admin")
+                        i.fas.fa-cog.me-2
+                        | Admin Panel
+                  li
+                    hr.dropdown-divider
+                  li
+                    a.dropdown-item(href="/auth/logout")
+                      i.fas.fa-sign-out-alt.me-2
+                      | Logout
+            else
+              li.nav-item
+                a.nav-link(href="/auth/login") Login
+              li.nav-item
+                a.nav-link(href="/auth/register") Register
+
+    // Main Content
+    main(style="margin-top: 76px;")
+      // Flash Messages
+      if success
+        .alert.alert-success.alert-dismissible.fade.show.m-3
+          = success
+          button.btn-close(type="button", data-bs-dismiss="alert")
+      
+      if error
+        .alert.alert-danger.alert-dismissible.fade.show.m-3
+          = error
+          button.btn-close(type="button", data-bs-dismiss="alert")
+      
+      if errors && errors.length > 0
+        .alert.alert-danger.alert-dismissible.fade.show.m-3
+          ul.mb-0
+            each error in errors
+              li= error.msg
+          button.btn-close(type="button", data-bs-dismiss="alert")
+      
+      block content
+
+    // Footer
+    footer.bg-dark.text-light.py-4.mt-5
+      .container
+        .row
+          .col-md-4
+            h5 FitLife
+            p Your complete fitness journey starts here. Transform your body and mind with our comprehensive fitness platform.
+          .col-md-4
+            h5 Quick Links
+            ul.list-unstyled
+              li
+                a.text-light(href="/yoga") Yoga Sessions
+              li
+                a.text-light(href="/workout") Workout Plans
+              li
+                a.text-light(href="/diet") Diet Plans
+              li
+                a.text-light(href="/recipes") Healthy Recipes
+          .col-md-4
+            h5 Connect With Us
+            .d-flex.gap-3
+              a.text-light(href="#")
+                i.fab.fa-facebook.fa-lg
+              a.text-light(href="#")
+                i.fab.fa-twitter.fa-lg
+              a.text-light(href="#")
+                i.fab.fa-instagram.fa-lg
+              a.text-light(href="#")
+                i.fab.fa-youtube.fa-lg
+        hr.my-4
+        .text-center
+          p.mb-0 &copy; 2024 FitLife. All rights reserved.
+
+    // Bootstrap JS
+    script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js")
+    // Custom JS
+    script(src="/js/main.js")
+    
+    block scripts
